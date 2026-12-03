@@ -1,0 +1,68 @@
+.plate,
+.plateSide {
+  grid-column: var(--col-sm);
+  margin-top: calc(var(--drop, 0rem) * 0.5);
+  scroll-margin-top: var(--margin);
+}
+
+/* Side-caption plates carry their own copy of the row's grid. */
+.plateSide {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  column-gap: var(--gutter);
+}
+
+.plateSide .frame,
+.plateSide .caption {
+  grid-column: var(--frame-col-sm);
+}
+
+.frame {
+  background: var(--chip);
+}
+
+.image {
+  width: 100%;
+  height: auto;
+}
+
+.caption {
+  display: grid;
+  grid-template-columns: 2.75rem 1fr;
+  margin-top: var(--space-1);
+  font-size: var(--text-small);
+}
+
+.no {
+  font-variant-numeric: tabular-nums;
+  color: var(--grey);
+}
+
+.meta {
+  color: var(--grey);
+}
+
+@media (min-width: 48rem) {
+  .plate,
+  .plateSide {
+    grid-column: var(--col);
+    grid-row: 1;
+    margin-top: var(--drop, 0);
+  }
+
+  .plateSide {
+    grid-template-columns: repeat(8, 1fr);
+  }
+
+  .plateSide .frame {
+    grid-column: var(--frame-col);
+    grid-row: 1;
+  }
+
+  .plateSide .caption {
+    grid-column: var(--cap-col);
+    grid-row: 1;
+    align-self: var(--cap-align, end);
+    margin-top: 0;
+  }
+}

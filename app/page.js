@@ -3,6 +3,8 @@ import { projects, coverOf } from "@/data/works";
 import Sidebar from "@/components/Sidebar";
 import Section from "@/components/Section";
 import styles from "./page.module.css";
+import { projectBySlug } from "@/data/works";
+import Plate from "@/components/Plate";
 
 export default function Home() {
   return (
@@ -27,19 +29,35 @@ export default function Home() {
             </p>
           }
         >
-          {/* Temporary: becomes <Gallery /> in Step 7 */}
-          {projects.slice(0, 3).map((p) => (
-            <img
-              key={p.slug}
-              src={coverOf(p).src}
-              alt=""
-              style={{
-                width: "100%",
-                height: "auto",
-                marginTop: "var(--space-3)",
-              }}
+          <div className={styles.rowTemp}>
+            <Plate
+              project={projectBySlug["tredici-pietro"]}
+              col="1 / span 4"
+              colSm="1 / span 5"
+              caption={{ col: "5 / span 3", align: "end" }}
+              preload
             />
-          ))}
+          </div>
+          <div className={styles.rowTemp}>
+            <Plate
+              project={projectBySlug["psicologi"]}
+              col="3 / -1"
+              colSm="2 / -1"
+            />
+          </div>
+          <div className={styles.rowTemp}>
+            <Plate
+              project={projectBySlug["china"]}
+              col="1 / span 3"
+              colSm="1 / span 3"
+            />
+            <Plate
+              project={projectBySlug["nexus"]}
+              col="5 / span 3"
+              colSm="4 / -1"
+              drop="9rem"
+            />
+          </div>
         </Section>
 
         <Section id="index" number={2} title="Index">
