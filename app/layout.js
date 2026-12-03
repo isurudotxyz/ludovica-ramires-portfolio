@@ -1,9 +1,8 @@
 import "./globals.css";
-
+import { site } from "@/data/site";
 export const metadata = {
-  title: "Ludovica Ramires ",
-  description:
-    "Photographer, graphic and jewellery designer based in Rome, Italy",
+  title: site.name,
+  description: site.description,
 };
 
 export default function RootLayout({ children }) {
