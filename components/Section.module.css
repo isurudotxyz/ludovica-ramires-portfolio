@@ -1,0 +1,27 @@
+.section {
+  padding-top: var(--space-4);
+  scroll-margin-top: var(--margin);
+}
+
+.section:first-of-type {
+  padding-top: 0;
+}
+
+.heading {
+  display: grid;
+  grid-template-columns: 2.75rem 1fr;
+  margin-bottom: var(--space-2);
+}
+
+.number {
+  font-variant-numeric: tabular-nums;
+}
+
+/* The reading width: about 65 characters, narrower than the plates around it. */
+.intro {
+  max-width: 34rem;
+}
+
+.intro p + p {
+  margin-top: var(--space-2);
+}
