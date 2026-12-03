@@ -8,6 +8,7 @@ import Plate from "@/components/Plate";
 import Gallery from "@/components/Gallery";
 import IndexTable from "@/components/IndexTable";
 import ContactList from "@/components/ContactList";
+import SiteFooter from "@/components/SiteFooter";
 
 export default function Home() {
   return (
@@ -61,6 +62,7 @@ export default function Home() {
             <ContactList />
           </p>
         </Section>
+        <SiteFooter />
       </main>
     </div>
   );
