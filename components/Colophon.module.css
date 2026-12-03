@@ -1,0 +1,8 @@
+.colophon {
+  font-size: var(--text-small);
+}
+
+.row {
+  display: flex;
+  gap: 0.35em;
+}

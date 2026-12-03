@@ -36,7 +36,8 @@ export const sections = [
 export const colophon = [
   ["Based in", "Rome"],
   ["Working", "Italy"],
-  ["Updated", site.updated][("Rights", "All rights reversed")],
+  ["Updated", site.updated],
+  [("Rights", "All rights reversed")],
 ];
 
 export const contact = [

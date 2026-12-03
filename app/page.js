@@ -1,17 +1,13 @@
 import { site } from "@/data/site";
 import { projects, coverOf } from "@/data/works";
+import Sidebar from "@/components/Sidebar";
 import styles from "./page.module.css";
 
 export default function Home() {
   return (
     <div id="top" className={`${styles.shell} ${styles.debug}`}>
       {/* Temporary rail */}
-      <aside className={styles.railTemp}>
-        <p>
-          <em>{site.name}</em>
-        </p>
-      </aside>
-
+      <Sidebar />
       <p className={styles.corner}>
         Contact: <a href={`mailto:${site.email}`}>Email</a> ·{" "}
         <a href={site.instagram.url}>Instagram</a>
