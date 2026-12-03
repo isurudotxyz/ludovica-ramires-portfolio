@@ -1,0 +1,46 @@
+.gallery {
+  margin-top: var(--space-3);
+}
+
+/* The pause between commissioned and personal work. */
+.group + .group {
+  margin-top: calc(var(--space-5) * 1.5);
+}
+
+.groupLabel {
+  display: grid;
+  grid-template-columns: 2.75rem 1fr;
+  margin-bottom: var(--space-3);
+}
+
+.number {
+  font-variant-numeric: tabular-nums;
+  color: var(--grey);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  column-gap: var(--gutter);
+  row-gap: var(--space-3);
+  align-items: start;
+}
+
+/* Long, uneven pauses between rows give the sequence its rhythm. */
+.row + .row {
+  margin-top: var(--space-4);
+}
+
+@media (min-width: 48rem) {
+  .row {
+    grid-template-columns: repeat(8, 1fr);
+  }
+
+  .row + .row {
+    margin-top: var(--space-5);
+  }
+
+  .row:nth-child(3n + 2) {
+    margin-top: var(--space-4);
+  }
+}

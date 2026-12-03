@@ -117,3 +117,68 @@ export const projectsOfKind = (kind) => projects.filter((p) => p.kind === kind);
 export const projectBySlug = Object.fromEntries(
   projects.map((p) => [p.slug, p]),
 );
+
+export const layout = {
+  commissioned: [
+    {
+      items: [
+        {
+          slug: "tdm",
+          col: "1 / span 4",
+          colSm: "1 / span 5",
+          caption: { col: "5 / span 3", align: "end" },
+        },
+      ],
+    },
+    { items: [{ slug: "psicologi", col: "3 / -1", colSm: "2 / -1" }] },
+    {
+      items: [
+        { slug: "3020", col: "1 / span 3", colSm: "1 / span 3" },
+        {
+          slug: "tredici-pietro",
+          col: "5 / span 3",
+          colSm: "4 / -1",
+          drop: "9rem",
+        },
+      ],
+    },
+    { items: [{ slug: "industrial-kidz", col: "1 / -1", colSm: "1 / -1" }] },
+  ],
+  personal: [
+    {
+      items: [
+        {
+          slug: "china",
+          col: "6 / -1",
+          colSm: "3 / -1",
+          caption: { col: "3 / span 3", align: "start" },
+        },
+      ],
+    },
+    {
+      items: [
+        {
+          slug: "faces-from-the-baltics",
+          col: "2 / span 5",
+          colSm: "1 / span 5",
+        },
+      ],
+    },
+    {
+      items: [
+        {
+          slug: "noi-amintiri",
+          col: "1 / span 3",
+          colSm: "1 / span 3",
+          drop: "6rem",
+        },
+        { slug: "nexus", col: "4 / -1", colSm: "1 / -1" },
+      ],
+    },
+    {
+      items: [
+        { slug: "broken-nature", col: "4 / span 3", colSm: "2 / span 4" },
+      ],
+    },
+  ],
+};
