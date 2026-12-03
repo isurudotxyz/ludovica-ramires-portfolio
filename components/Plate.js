@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { coverOf } from "@/data/works";
+import { coverOf, kindLabel, detailsOf } from "@/data/works";
 import styles from "./Plate.module.css";
 
 const COLS = 8;
@@ -14,23 +14,12 @@ function spanOf(value, cols) {
   return to - Number(start);
 }
 
-// The grey caption line: only the fields that exist, joined with " · ".
 function metaLine(project) {
-  const client =
-    project.client && project.client !== project.title ? project.client : null;
-  return [
-    KIND_LABEL[project.kind],
-    client,
-    project.brief,
-    project.place,
-    project.year,
-  ]
+  return [kindLabel(project.kind), detailsOf(project), project.year]
     .filter(Boolean)
     .join(" · ");
 }
 
-// One project cover and its caption. With a `caption` placement the figure spans
-// the whole row and the caption moves into the empty columns beside the image.
 export default function Plate({
   project,
   col,

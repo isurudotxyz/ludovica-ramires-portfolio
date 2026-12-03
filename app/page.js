@@ -6,6 +6,8 @@ import styles from "./page.module.css";
 import { projectBySlug } from "@/data/works";
 import Plate from "@/components/Plate";
 import Gallery from "@/components/Gallery";
+import IndexTable from "@/components/IndexTable";
+import ContactList from "@/components/ContactList";
 
 export default function Home() {
   return (
@@ -34,7 +36,9 @@ export default function Home() {
         </Section>
 
         <Section id="index" number={2} title="Index">
-          <p style={{ color: "var(--grey)" }}></p>
+          <p style={{ color: "var(--grey)" }}>
+            <IndexTable />
+          </p>
         </Section>
 
         <Section
@@ -53,7 +57,9 @@ export default function Home() {
         />
 
         <Section id="contact" number={4} title="Contact">
-          <p style={{ color: "var(--grey)" }}>To add</p>
+          <p style={{ color: "var(--grey)" }}>
+            <ContactList />
+          </p>
         </Section>
       </main>
     </div>

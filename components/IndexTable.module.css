@@ -1,0 +1,59 @@
+.table {
+  width: 100%;
+  max-width: 40rem;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  padding: 0.6rem 1rem 0.6rem 0;
+  text-align: left;
+  vertical-align: top;
+  font-weight: inherit;
+}
+
+.table thead th {
+  color: var(--grey);
+}
+
+/* Group headers: no rule of their own, extra air before the second group. */
+.groupRow th {
+  padding-top: var(--space-2);
+  color: var(--grey);
+}
+
+.table tbody + tbody .groupRow th {
+  padding-top: var(--space-3);
+}
+
+.projectRow {
+  border-top: 1px solid var(--rule);
+}
+
+.projectRow:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.no {
+  width: 2.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.year {
+  width: 4rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.empty {
+  color: var(--grey);
+}
+
+.details {
+  display: none;
+}
+
+@media (min-width: 40rem) {
+  .details {
+    display: table-cell;
+  }
+}

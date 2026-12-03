@@ -118,6 +118,14 @@ export const projectBySlug = Object.fromEntries(
   projects.map((p) => [p.slug, p]),
 );
 
+export const kindLabel = (id) => kinds.find((k) => k.id === id)?.label ?? id;
+
+export const detailsOf = (project) => {
+  const client =
+    project.client && project.client !== project.title ? project.client : null;
+  return [client, project.brief, project.place].filter(Boolean).join(" · ");
+};
+
 export const layout = {
   commissioned: [
     {
@@ -182,3 +190,9 @@ export const layout = {
     },
   ],
 };
+
+export const featured = new Set(
+  Object.values(layout).flatMap((rows) =>
+    rows.flatMap((row) => row.items.map((item) => item.slug)),
+  ),
+);
