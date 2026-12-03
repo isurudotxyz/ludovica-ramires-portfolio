@@ -1,5 +1,4 @@
 import { site } from "@/data/site";
-import { projects, coverOf } from "@/data/works";
 import Sidebar from "@/components/Sidebar";
 import Section from "@/components/Section";
 import styles from "./page.module.css";
@@ -9,6 +8,8 @@ import Gallery from "@/components/Gallery";
 import IndexTable from "@/components/IndexTable";
 import ContactList from "@/components/ContactList";
 import SiteFooter from "@/components/SiteFooter";
+import { projects } from "@/data/works";
+import ImagesOnlyToggle from "@/components/ImagesOnlyToggle";
 
 export default function Home() {
   return (
@@ -64,6 +65,7 @@ export default function Home() {
         </Section>
         <SiteFooter />
       </main>
+      <ImagesOnlyToggle count={projects.length} />
     </div>
   );
 }

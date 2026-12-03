@@ -96,3 +96,27 @@ img {
   display: block;
   max-width: 100%;
 }
+
+/* "Images only": every element marked data-text fades out; the plates stay.
+   Visibility flips after the fade-out and before the fade-in, so hidden links
+   leave the tab order without losing the transition. */
+[data-text] {
+  transition:
+    opacity 400ms ease,
+    visibility 0s linear 0s;
+}
+
+html[data-images-only] [data-text] {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 400ms ease,
+    visibility 0s linear 400ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-text],
+  html[data-images-only] [data-text] {
+    transition: none;
+  }
+}
