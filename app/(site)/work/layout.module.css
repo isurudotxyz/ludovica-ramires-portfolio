@@ -1,0 +1,4 @@
+/* The selected project opens after the same long pause used between groups. */
+.gallery:not(:empty) {
+  margin-top: calc(var(--space-5) * 1.5);
+}

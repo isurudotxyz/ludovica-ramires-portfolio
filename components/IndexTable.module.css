@@ -26,11 +26,13 @@
   padding-top: var(--space-3);
 }
 
-.projectRow {
+/* Rules sit on the cells, not the row, so they start at the numbers
+   and leave the arrow column empty. */
+.projectRow > :not(.arrow) {
   border-top: 1px solid var(--rule);
 }
 
-.projectRow:last-child {
+.projectRow:last-child > :not(.arrow) {
   border-bottom: 1px solid var(--rule);
 }
 
@@ -55,5 +57,33 @@
 @media (min-width: 40rem) {
   .details {
     display: table-cell;
+  }
+}
+
+/* The arrow column, matching the rail's 2rem arrow column. */
+.arrow {
+  width: 2rem;
+}
+
+.table .arrow {
+  padding-right: 0;
+}
+
+/* The open project's row shows the arrow… */
+.projectRow:has(a[aria-current="page"]) .arrow::before {
+  content: "→";
+}
+
+/* …and while one is open, the other rows step back. */
+.table:has(a[aria-current="page"]) .projectRow:not(:has(a[aria-current="page"])) {
+  color: var(--grey);
+}
+
+/* On desktop the arrow hangs in the margin, so the numbers line up with
+   the section heading's "1." above the table. */
+@media (min-width: 48rem) {
+  .table {
+    margin-left: -2rem;
+    max-width: 42rem;
   }
 }

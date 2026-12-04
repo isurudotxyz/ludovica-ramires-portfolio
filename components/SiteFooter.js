@@ -2,8 +2,15 @@ import { site } from "@/data/site";
 import Colophon from "./Colophon";
 import styles from "./SiteFooter.module.css";
 
-export default function SiteFooter() {
-  const year = new Date().getFullYear();
+// Cache Components doesn't allow reading the clock during prerender, so the
+// year is read inside a cached function: it's fixed when the page is built.
+async function currentYear() {
+  "use cache";
+  return new Date().getFullYear();
+}
+
+export default async function SiteFooter() {
+  const year = await currentYear();
 
   return (
     <footer className={styles.footer} data-text>

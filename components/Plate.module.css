@@ -26,6 +26,10 @@
   height: auto;
 }
 
+.imageLink {
+  display: block;
+}
+
 .caption {
   display: grid;
   grid-template-columns: 2.75rem 1fr;

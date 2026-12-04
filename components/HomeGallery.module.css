@@ -1,0 +1,107 @@
+/* A full-screen stage behind the rail. One stage unit is 1% of the screen
+   height, capped on narrow screens so tall photos still fit. */
+.stage {
+  --u: min(1vh, 0.9vw);
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: drift var(--loop) linear infinite;
+}
+
+@keyframes drift {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.list {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  flex: none;
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--h) * var(--u));
+  margin-right: calc(var(--gap) * var(--u));
+}
+
+.figure {
+  position: relative;
+  height: 100%;
+}
+
+.photoLink {
+  display: block;
+  height: 100%;
+}
+
+/* Washed out at rest, like the reference, so the text over it stays readable. */
+.photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.5;
+  transition: opacity 400ms ease;
+}
+
+/* Hovering (or focusing) a photo brings it back to full colour… */
+.item:hover .photo,
+.item:focus-within .photo {
+  opacity: 1;
+}
+
+/* …and holds the strip still so it can be looked at and clicked. */
+.stage:has(.item:hover) .track,
+.stage:has(:focus-visible) .track {
+  animation-play-state: paused;
+}
+
+/* "Images only" shows every photo at full colour. */
+:global(html[data-images-only]) .photo {
+  opacity: 1;
+}
+
+/* The caption hangs below the photo, so the photos themselves stay centred. */
+.caption {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  display: flex;
+  gap: 0.75rem;
+  margin-top: var(--space-1);
+  font-size: var(--text-small);
+  white-space: nowrap;
+}
+
+.no {
+  color: var(--grey);
+  font-variant-numeric: tabular-nums;
+}
+
+/* No drifting for people who turn motion off: the row scrolls by hand instead. */
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+  }
+
+  .stage {
+    overflow-x: auto;
+  }
+
+  .list + .list {
+    display: none;
+  }
+}

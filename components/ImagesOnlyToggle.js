@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import styles from "./ImagesOnlyToggle.module.css";
 
-export default function ImagesOnlyToggle({ count }) {
+export default function ImagesOnlyToggle({ count, label = "Images" }) {
   const [on, setOn] = useState(false);
 
   useEffect(() => {
@@ -23,7 +23,7 @@ export default function ImagesOnlyToggle({ count }) {
         />
         Images only
       </label>
-      <span className={styles.count}>{count} Projects</span>
+      <span className={styles.count}>{count} {count === 1 ? label.replace(/s$/, "") : label}</span>
     </div>
   );
 }

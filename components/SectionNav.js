@@ -6,15 +6,15 @@ import styles from "./SectionNav.module.css";
 export default function SectionNav({ sections }) {
   const pathname = usePathname();
 
-  const isActive = (href) =>
-    href === "/"
-      ? pathname === "/"
-      : pathname === href || pathname.startsWith(`${href}/`);
+  const isActive = (section) =>
+    (section.match ?? [section.href]).some((p) =>
+      p === "/" ? pathname === "/" : pathname === p || pathname.startsWith(`${p}/`),
+    );
 
   return (
     <ol>
       {sections.map((s) => {
-        const active = isActive(s.href);
+        const active = isActive(s);
         return (
           <li key={s.href} className={styles.item}>
             <span className={styles.arrow} aria-hidden="true">

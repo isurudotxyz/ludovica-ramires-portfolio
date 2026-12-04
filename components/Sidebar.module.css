@@ -1,9 +1,17 @@
+/* Clicks pass through the rail's empty space (to the homepage photos behind
+   it); only its links take them. */
 .sidebar {
+  position: relative;
+  pointer-events: none;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   column-gap: var(--gutter);
   row-gap: var(--space-2);
   align-content: start;
+}
+
+.sidebar a {
+  pointer-events: auto;
 }
 
 .wordmark {

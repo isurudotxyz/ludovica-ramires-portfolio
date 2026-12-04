@@ -1,7 +1,6 @@
 import "./globals.css";
 import { site } from "@/data/site";
 import Sidebar from "@/components/Sidebar";
-import SiteFooter from "@/components/SiteFooter";
 import styles from "./shell.module.css";
 
 export const metadata = {
@@ -27,7 +26,6 @@ export default function RootLayout({ children }) {
 
           <main className={styles.main}>
             {children}
-            <SiteFooter />
           </main>
         </div>
       </body>

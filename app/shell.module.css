@@ -11,6 +11,11 @@
   display: none;
 }
 
+/* The rail sits above the homepage's photo strip. */
+.shell > aside {
+  z-index: 1;
+}
+
 @media (min-width: 48rem) {
   .shell {
     display: grid;
@@ -21,6 +26,10 @@
 
   .shell > aside {
     grid-column: 1 / 5;
+  }
+
+  .corner {
+    z-index: 1;
   }
 
   .main {

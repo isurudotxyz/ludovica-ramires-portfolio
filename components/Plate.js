@@ -1,10 +1,9 @@
 import Image from "next/image";
-import { coverOf, kindLabel, detailsOf } from "@/data/works";
+import Link from "next/link";
 import styles from "./Plate.module.css";
 
 const COLS = 8;
 const COLS_SM = 6;
-const KIND_LABEL = { commissioned: "Commissioned", personal: "Personal" };
 
 // How many columns a grid-column value like "3 / -1" or "1 / span 5" covers.
 function spanOf(value, cols) {
@@ -14,21 +13,21 @@ function spanOf(value, cols) {
   return to - Number(start);
 }
 
-function metaLine(project) {
-  return [kindLabel(project.kind), detailsOf(project), project.year]
-    .filter(Boolean)
-    .join(" · ");
-}
-
+// One photograph and its caption. With a `caption` placement the figure spans
+// the whole row and the caption moves into the empty columns beside the image.
 export default function Plate({
-  project,
+  image,
+  number,
+  text,
+  alt,
   col,
   colSm,
   drop,
   caption,
+  id,
+  href,
   preload = false,
 }) {
-  const cover = coverOf(project);
   const side = Boolean(caption);
 
   const vars = {
@@ -46,30 +45,34 @@ export default function Plate({
     (100 * spanOf(colSm, COLS_SM)) / COLS_SM,
   )}vw`;
 
+  const img = (
+    <Image
+      src={image.src}
+      width={image.width}
+      height={image.height}
+      sizes={sizes}
+      alt={alt}
+      preload={preload}
+      className={styles.image}
+    />
+  );
+
   return (
-    <figure
-      id={project.slug}
-      className={side ? styles.plateSide : styles.plate}
-      style={vars}
-    >
+    <figure id={id} className={side ? styles.plateSide : styles.plate} style={vars}>
       <div className={styles.frame}>
-        <Image
-          src={cover.src}
-          width={cover.width}
-          height={cover.height}
-          sizes={sizes}
-          alt={cover.alt ?? project.title}
-          preload={preload}
-          className={styles.image}
-        />
+        {href ? (
+          // The caption link is the one keyboard and screen-reader users get;
+          // this one just makes the whole photo clickable.
+          <Link href={href} tabIndex={-1} aria-hidden="true" className={styles.imageLink}>
+            {img}
+          </Link>
+        ) : (
+          img
+        )}
       </div>
       <figcaption className={styles.caption} data-text>
-        <span className={styles.no}>{project.no}</span>
-        <span>
-          <em>{project.title}</em>
-          <br />
-          <span className={styles.meta}>{metaLine(project)}</span>
-        </span>
+        <span className={styles.no}>{number}</span>
+        {text && <span>{href ? <Link href={href}>{text}</Link> : text}</span>}
       </figcaption>
     </figure>
   );

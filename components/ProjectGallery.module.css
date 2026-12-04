@@ -1,0 +1,11 @@
+.meta {
+  color: var(--grey);
+  font-size: var(--text-small);
+}
+
+.pager {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--space-5);
+  font-size: var(--text-small);
+}

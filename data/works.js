@@ -44,7 +44,14 @@ export const projects = [
     brief: "",
     year: null,
     place: "",
-    images: [img("/plates/plate-04.jpg", 1400, 2100)],
+    images: [
+      img("/plates/plate-04.jpg", 1400, 2100),
+      img("/plates/plate-02.jpg", 2400, 1600),
+      img("/plates/plate-01.jpg", 1600, 2000),
+      img("/plates/plate-08.jpg", 1500, 1875),
+      img("/plates/plate-05.jpg", 2400, 1350),
+      img("/plates/plate-06.jpg", 1600, 2000),
+    ],
   },
   {
     no: "05",
@@ -66,7 +73,12 @@ export const projects = [
     kind: "personal",
     year: null,
     place: "",
-    images: [img("/plates/plate-06.jpg", 1600, 2000)],
+    images: [
+      img("/plates/plate-07.jpg", 2000, 1500),
+      img("/plates/plate-03.jpg", 1500, 1500),
+      img("/plates/plate-09.jpg", 2400, 1600),
+      img("/plates/plate-04.jpg", 1400, 2100),
+    ],
   },
   {
     no: "07",
@@ -126,73 +138,19 @@ export const detailsOf = (project) => {
   return [client, project.brief, project.place].filter(Boolean).join(" · ");
 };
 
-export const layout = {
-  commissioned: [
-    {
-      items: [
-        {
-          slug: "tdm",
-          col: "1 / span 4",
-          colSm: "1 / span 5",
-          caption: { col: "5 / span 3", align: "end" },
-        },
-      ],
-    },
-    { items: [{ slug: "psicologi", col: "3 / -1", colSm: "2 / -1" }] },
-    {
-      items: [
-        { slug: "3020", col: "1 / span 3", colSm: "1 / span 3" },
-        {
-          slug: "tredici-pietro",
-          col: "5 / span 3",
-          colSm: "4 / -1",
-          drop: "9rem",
-        },
-      ],
-    },
-    { items: [{ slug: "industrial-kidz", col: "1 / -1", colSm: "1 / -1" }] },
-  ],
-  personal: [
-    {
-      items: [
-        {
-          slug: "china",
-          col: "6 / -1",
-          colSm: "3 / -1",
-          caption: { col: "3 / span 3", align: "start" },
-        },
-      ],
-    },
-    {
-      items: [
-        {
-          slug: "faces-from-the-baltics",
-          col: "2 / span 5",
-          colSm: "1 / span 5",
-        },
-      ],
-    },
-    {
-      items: [
-        {
-          slug: "noi-amintiri",
-          col: "1 / span 3",
-          colSm: "1 / span 3",
-          drop: "6rem",
-        },
-        { slug: "nexus", col: "4 / -1", colSm: "1 / -1" },
-      ],
-    },
-    {
-      items: [
-        { slug: "broken-nature", col: "4 / span 3", colSm: "2 / span 4" },
-      ],
-    },
-  ],
-};
-
-export const featured = new Set(
-  Object.values(layout).flatMap((rows) =>
-    rows.flatMap((row) => row.items.map((item) => item.slug)),
-  ),
-);
+// The landing page: selected photographs from across the projects, in the order
+// they drift past. Each one names its project, which of that project's images
+// to use (0 = the first) and a size: "s", "m" or "l".
+export const selected = [
+  { slug: "industrial-kidz", image: 0, size: "s" },
+  { slug: "tdm", image: 0, size: "l" },
+  { slug: "tredici-pietro", image: 0, size: "m" },
+  { slug: "psicologi", image: 0, size: "s" },
+  { slug: "noi-amintiri", image: 0, size: "l" },
+  { slug: "3020", image: 0, size: "m" },
+  { slug: "china", image: 0, size: "s" },
+  { slug: "tredici-pietro", image: 2, size: "l" },
+  { slug: "nexus", image: 0, size: "m" },
+  { slug: "broken-nature", image: 0, size: "s" },
+  { slug: "faces-from-the-baltics", image: 0, size: "m" },
+];
