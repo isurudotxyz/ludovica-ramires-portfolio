@@ -1,0 +1,9 @@
+/* Each row: a narrow column for the arrow, then the label. */
+.item {
+  display: grid;
+  grid-template-columns: 2rem 1fr;
+}
+
+.arrow {
+  user-select: none;
+}

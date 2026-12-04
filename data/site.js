@@ -11,26 +11,9 @@ export const site = {
 };
 
 export const sections = [
-  // {
-  //   id: "commissioned-work",
-  //   label: "Commissioned Project",
-  // },
-  // {
-  //   id: "independent-project",
-  //   label: "Independent Project",
-  // },
-  {
-    id: "projects",
-    label: "Projects",
-  },
-  {
-    id: "about",
-    label: "About",
-  },
-  {
-    id: "Contact",
-    label: "Contact",
-  },
+  { href: "/", label: "Index" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
 ];
 
 export const colophon = [

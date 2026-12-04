@@ -1,7 +1,7 @@
 import { kinds, layout, projectBySlug } from "@/data/works";
 import Plate from "./Plate";
 import styles from "./Gallery.module.css";
-
+import SubHeading from "./SubHeading";
 // The homepage covers: one run per group (commissioned, then personal),
 // each composed row by row from `layout` in data/works.js.
 export default function Gallery() {
@@ -9,10 +9,7 @@ export default function Gallery() {
     <div className={styles.gallery}>
       {kinds.map((kind, k) => (
         <div key={kind.id} className={styles.group}>
-          <h3 className={styles.groupLabel} data-text>
-            <span className={styles.number}>1.{k + 1}</span>
-            <span>{kind.label}</span>
-          </h3>
+          <SubHeading number={`1.${k + 1}`}>{kind.label}</SubHeading>
 
           <div className={styles.rows}>
             {layout[kind.id].map((row, r) => (

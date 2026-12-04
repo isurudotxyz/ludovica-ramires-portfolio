@@ -1,0 +1,10 @@
+.heading {
+  display: grid;
+  grid-template-columns: 2.75rem 1fr;
+  margin-bottom: var(--space-3);
+}
+
+.number {
+  font-variant-numeric: tabular-nums;
+  color: var(--grey);
+}

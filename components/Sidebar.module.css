@@ -13,12 +13,6 @@
 
 .nav {
   grid-column: 3 / span 2;
-  display: grid;
-  grid-template-columns: 2rem 1fr;
-}
-
-.current {
-  font-variant-numeric: tabular-nums;
 }
 
 .colophon {

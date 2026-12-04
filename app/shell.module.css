@@ -1,0 +1,56 @@
+.shell {
+  position: relative;
+  padding: var(--margin);
+}
+
+.main {
+  margin-top: var(--space-4);
+}
+
+.corner {
+  display: none;
+}
+
+@media (min-width: 48rem) {
+  .shell {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: var(--gutter);
+    padding-block: 0;
+  }
+
+  .shell > aside {
+    grid-column: 1 / 5;
+  }
+
+  .main {
+    grid-column: 5 / -1;
+    margin-top: 0;
+    padding-top: var(--margin);
+  }
+
+  .corner {
+    display: block;
+    position: absolute;
+    top: var(--margin);
+    right: var(--margin);
+    font-size: var(--text-small);
+  }
+}
+
+/* ---- Temporary*/
+@media (min-width: 48rem) {
+  .debug::after {
+    --col: calc((100% - 11 * var(--gutter)) / 12);
+    content: "";
+    position: fixed;
+    inset: 0 var(--margin);
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      to right,
+      rgb(255 0 0 / 0.06) 0 var(--col),
+      transparent var(--col) calc(var(--col) + var(--gutter))
+    );
+    z-index: 100;
+  }
+}
