@@ -1,0 +1,203 @@
+/*
+ * Theme it from outside with these custom properties on the component (or any parent):
+ *   --cg-slot-size, --cg-slot-gap, --cg-slot-bg, --cg-slot-border, --cg-slot-color,
+ *   --cg-slot-active, --cg-slot-error, --cg-slot-success
+ * Defaults match the sign: dark gunmetal slots with pale digits on the orange plate.
+ */
+.root {
+  --cg-slot-size: 2.75rem;
+  --cg-slot-gap: 0.5rem;
+  --cg-slot-bg: rgb(22 22 26 / 0.88);
+  --cg-slot-border: rgb(255 255 255 / 0.14);
+  --cg-slot-color: #f4ece2;
+  --cg-slot-active: #ffb067;
+  --cg-slot-error: #ff5a4e;
+  --cg-slot-success: #9be28f;
+
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 24rem;
+  overflow: hidden;
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+}
+
+/* The slots: in the middle until the 3D places them on the sign (data-placed) */
+.overlay {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  transform-origin: center;
+  will-change: transform;
+}
+
+.overlay[data-placed] {
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+}
+
+/* Lettering stamped into the plate above and below the slots: darker than the
+   metal, with a light catch on the lower edge and a shadow on the upper one. */
+.engraving,
+.hint {
+  margin: 0;
+  text-align: center;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--cg-engrave, rgb(52 16 0 / 0.78));
+  text-shadow:
+    0 0.05em 0 rgb(255 196 150 / 0.45),
+    0 -0.04em 0 rgb(0 0 0 / 0.35);
+}
+
+.engraving {
+  margin-bottom: calc(var(--cg-slot-size) * 0.3);
+  font-size: calc(var(--cg-slot-size) * 0.5);
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.hint {
+  margin-top: calc(var(--cg-slot-size) * 0.3);
+  font-size: calc(var(--cg-slot-size) * 0.34);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+/* While the 3D loads: just a small spinner. The crane and its slots fade in together. */
+.spinner {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: -0.75rem 0 0 -0.75rem;
+  border-radius: 50%;
+  border: 1px solid var(--cg-spinner-track, rgb(0 0 0 / 0.12));
+  border-top-color: var(--cg-spinner, rgb(0 0 0 / 0.6));
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.scene,
+.overlay {
+  transition: opacity 600ms ease;
+}
+
+.root[data-phase="loading"] .scene,
+.root[data-phase="loading"] .overlay {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.slots {
+  display: flex;
+  gap: var(--cg-slot-gap);
+}
+
+.slot {
+  display: grid;
+  place-items: center;
+  width: var(--cg-slot-size);
+  height: calc(var(--cg-slot-size) * 1.15);
+  border-radius: calc(var(--cg-slot-size) * 0.16);
+  background: var(--cg-slot-bg);
+  box-shadow:
+    inset 0 0 0 0.0625rem var(--cg-slot-border),
+    inset 0 0.125rem 0.375rem rgb(0 0 0 / 0.45);
+  color: var(--cg-slot-color);
+  font: 600 calc(var(--cg-slot-size) * 0.5) / 1 ui-monospace, "SFMono-Regular", Menlo, monospace;
+  transition: box-shadow 150ms ease, color 150ms ease;
+}
+
+.dot {
+  width: calc(var(--cg-slot-size) * 0.26);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.slot[data-active="true"] {
+  box-shadow:
+    inset 0 0 0 0.125rem var(--cg-slot-active),
+    inset 0 0.125rem 0.375rem rgb(0 0 0 / 0.45);
+}
+
+.overlay[data-status="error"] .slot {
+  color: var(--cg-slot-error);
+  box-shadow:
+    inset 0 0 0 0.125rem var(--cg-slot-error),
+    inset 0 0.125rem 0.375rem rgb(0 0 0 / 0.45);
+}
+
+.overlay[data-status="success"] .slot {
+  color: var(--cg-slot-success);
+}
+
+.overlay[data-status="error"] .slots {
+  animation: shake 420ms ease-in-out;
+}
+
+@keyframes shake {
+  20%,
+  60% {
+    transform: translateX(-0.375rem);
+  }
+  40%,
+  80% {
+    transform: translateX(0.375rem);
+  }
+}
+
+/* The real input lies over the slots, invisible: taps and typing go to it */
+.input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  border: 0;
+  padding: 0;
+  font-size: 1rem; /* 16px or more: iOS won't zoom in on focus */
+  color: transparent;
+  caret-color: transparent;
+  background: transparent;
+  cursor: text;
+}
+
+.input:disabled {
+  cursor: default;
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay[data-status="error"] .slots {
+    animation: none;
+  }
+
+  .spinner {
+    animation-duration: 2.4s;
+  }
+}
